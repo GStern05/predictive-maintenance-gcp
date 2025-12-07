@@ -114,7 +114,8 @@ A Power BI dashboard visualizes:
 | BigQuery ingestion | Completed |
 | Data cleaning and SQL feature engineering | Completed |
 | Machine learning model training | Completed |
-| Batch inference pipeline | Pending |
+| Batch inference pipeline | Completed |
+
 | Dashboard | Pending |
 | Documentation | In progress |
 
