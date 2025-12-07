@@ -3,9 +3,7 @@
 
 ## Overview
 
-This project simulates a real-world predictive maintenance system using industrial IoT sensor data. The original AI4I Predictive Maintenance dataset has been restructured into separate raw data tables and modified with timestamps, missing values, duplicates, and anomalies to reflect realistic data quality conditions.
-
-The workflow includes cloud storage, SQL-based data transformation, feature engineering, machine learning model training, scheduled batch inference, and operational reporting using Power BI. The project demonstrates cloud, SQL, data engineering, machine learning, and basic MLOps practices similar to systems used for monitoring industrial or self-service device fleets.
+This project demonstrates an end-to-end predictive maintenance workflow using BigQuery, Python and Power BI, including automated data pipelines, supervised machine learning, and anomaly detection. It is designed as a real-world simulation similar to industrial IoT monitoring systems.
 
 ---
 
@@ -26,7 +24,7 @@ SQL-based feature engineering
 v
 Machine learning feature store
 |
-Python model training and evaluation
+Python model training and detecting anomalies
 |
 Batch inference (scheduled)
 |
@@ -34,68 +32,49 @@ v
 Predictions stored back in BigQuery
 |
 Power BI dashboard for insights
-
-yaml
-Copy code
-
 ---
 
-## Repository Structure
-
-project/
-│
-├─ data/
-│ ├─ raw/
-│ ├─ processed/
-│ └─ feature_store/
-│
-├─ sql/
-│ ├─ 01_raw_import.sql
-│ ├─ 02_data_cleaning.sql
-│ ├─ 03_feature_engineering.sql
-│ └─ 04_scheduled_predictions.sql
-│
-├─ notebooks/
-│ ├─ exploratory_analysis.ipynb
-│ ├─ model_training.ipynb
-│ └─ batch_inference.ipynb
-│
-├─ scripts/
-│ ├─ generate_raw_tables.py
-│ └─ upload_to_gcp.py
-│
-└─ dashboards/
-└─ powerbi_report.pbix
-
-yaml
-Copy code
-
----
-
-## Data Model
-
-The original dataset was split into the following simulated domain tables:
-
-| Table Name | Description |
-|-----------|-------------|
-| `machine_metadata` | Static information about machines and product types |
-| `sensor_logs` | Time-series sensor measurements with simulated irregular timestamps, noise, and missing values |
-| `production_logs` | Operational context such as torque and tool wear |
-| `maintenance_logs` | Failure records and maintenance history |
-
----
 
 ## Machine Learning
 
-A supervised machine learning model is trained to predict equipment failure based on engineered features such as lag metrics and rolling averages generated in SQL.
+This project includes two predictive components that operate on machine sensor readings. Both models are trained in Python using data loaded directly from BigQuery, and predictions are written back into BigQuery for use in the dashboard.
 
-The modelling process includes:
+---
 
-- Exploratory analysis  
-- Time-aware train/validation split  
-- Baseline and advanced models (Logistic Regression, Random Forest, XGBoost)  
-- Imbalanced classification evaluation metrics  
+### 🔹 Machine Failure Prediction (Supervised)
 
+A **Random Forest classifier** predicts whether a machine is likely to fail based on current sensor behaviour.
+
+**Details**
+- binary classification (failure vs normal)
+- trained using `ml.training_dataset` from BigQuery
+- features:air temperature, process temperature, torque, rotational speed, tool wear
+- trained in Python (scikit-learn)
+- predictions stored back into BigQuery
+- model saved as `model.pkl`
+
+**Purpose**
+> Estimate failure probability from live sensor data so maintenance can be scheduled proactively instead of reactively.
+
+---
+
+### 🔹 Anomaly Detection (Unsupervised)
+
+An **Isolation Forest** model identifies unusual operating conditions based solely on sensor patterns.
+
+**Details**
+- unsupervised learning
+- uses only sensor telemetry (no labels needed)
+- produces anomaly score + anomaly flag
+- anomaly output table written to BigQuery
+- model saved as `anomaly_model.pkl`
+
+**Purpose**
+> Detect early abnormal behaviour even before recorded failure events exist.
+
+---
+
+### 📐 ML in the Pipeline
 ---
 
 ## MLOps Component
@@ -132,9 +111,9 @@ A Power BI dashboard visualizes:
 | Component | Status |
 |----------|--------|
 | Dataset restructuring | Completed |
-| BigQuery ingestion | In progress |
-| Data cleaning and SQL feature engineering | Pending |
-| Machine learning model training | Pending |
+| BigQuery ingestion | Completed |
+| Data cleaning and SQL feature engineering | Completed |
+| Machine learning model training | Completed |
 | Batch inference pipeline | Pending |
 | Dashboard | Pending |
 | Documentation | In progress |
