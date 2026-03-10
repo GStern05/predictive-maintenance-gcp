@@ -87,13 +87,13 @@ An **Isolation Forest** model identifies unusual operating conditions based sole
 
 ## Dashboard
 
-A Power BI dashboard visualizes:
+A Google Lookr dashboard visualizes:
 
-- Machine failure probability over time  
-- High-risk equipment  
-- Feature importance  
-- Suggested maintenance prioritization  
-
+- High Priority Machines 
+- Current anomalous machines
+- Machines by priority level
+- Distribution of at-risk machines 
+https://lookerstudio.google.com/u/0/reporting/f86168c8-8ec2-4e6e-957b-16b976bc30ca/page/9Z8nF
 ---
 
 ## Skills Demonstrated
@@ -116,7 +116,7 @@ A Power BI dashboard visualizes:
 | Machine learning model training | Completed |
 | Batch inference pipeline | Completed |
 
-| Dashboard | Pending |
+| Dashboard | Completed  |
 | Documentation | In progress |
 
 ---
